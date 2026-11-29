@@ -20,7 +20,7 @@ English with Danish; code, comments and commit messages are in English.
 - **License:** [MIT](LICENSE), open source.
 - **Price:** every feature for 14 days, then $9.99 once to keep exporting (one in-app purchase; no
   subscription, no ads, no watermark).
-- **Status:** 1.2 is live on the Mac App Store. Versions and dates are in `CHANGELOG.md`.
+- **Status:** 1.3 is live on the Mac App Store. Versions and dates are in `CHANGELOG.md`.
 
 ## Boundaries: work only in this repo
 
