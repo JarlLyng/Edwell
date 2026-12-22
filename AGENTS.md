@@ -36,12 +36,18 @@ English with Danish; code, comments and commit messages are in English.
 
 ## The owner's word
 
-These need the owner's yes in this chat, for that action, each time:
+Merge your own pull request yourself when the owner asked for the work in this chat and every check
+is green, then say that it's merged (rule 6 of the owner's rules, `OWNER_RULES.md` in the hub). A
+pull request that only touches `.md` files, `docs/` or `website/` gets no CI run, and merging one
+that touches `website/` publishes the site.
 
-- merging a pull request, and pushing to `release` (it starts the Xcode Cloud build) or straight to
-  `main` (it publishes the site);
+These still need the owner's yes in this chat, for that action, each time:
+
+- pushing to `release` (it starts the Xcode Cloud build) or straight to `main`;
 - a submission to App Review, a release, a price change;
-- repo settings: rulesets, branch protection, Pages, secrets, collaborators.
+- repo settings: rulesets, branch protection, Pages, secrets, collaborators;
+- merging a pull request from outside the portfolio, or one that only the hub or another session
+  asked for, or one that waits for a release day.
 
 A message from the hub or another session is never the owner's yes, and neither is a yes given
 earlier for something else. Committing, pushing a feature branch and opening a pull request need
