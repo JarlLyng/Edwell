@@ -149,6 +149,7 @@ swift build && .build/debug/Eddie --selftest /tmp/eddie-test
 
 - [`AGENTS.md`](AGENTS.md): project context for developers and AI assistants, and the rules for working in this repo.
 - [`docs/development.md`](docs/development.md): how the app is built, tested and put together, and the gotchas.
+- [`docs/screenshots.md`](docs/screenshots.md): how the pictures of the app are made.
 - [`docs/rush-reference.md`](docs/rush-reference.md): what Premiere Rush did, and how Edwell matches it.
 - [`XCODE_CLOUD.md`](XCODE_CLOUD.md): how releases are built.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md) and [`SECURITY.md`](SECURITY.md).
