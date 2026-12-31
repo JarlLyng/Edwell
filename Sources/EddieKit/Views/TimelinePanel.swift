@@ -13,7 +13,7 @@ struct TimelinePanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            toolbar
+            TimelineBar()
             Divider()
             if !hintDismissed && !editor.project.clips.isEmpty {
                 FirstRunHint { hintDismissed = true }
@@ -69,39 +69,6 @@ struct TimelinePanel: View {
         scroll(to: 0)
     }
 
-    /// The four moves a short video is made of, and zoom. Everything else has its key and its menu
-    /// (Duplicate, Undo, Snap, Loop) or happens by itself (a clip dragged past the last track makes a new one).
-    private var toolbar: some View {
-        HStack(spacing: Tokens.Spacing.lg) {
-            Button { editor.splitAtPlayhead() } label: { Label("Split", systemImage: "scissors") }
-                .help("Split the clip at the playhead (S)")
-            Button { editor.addTitle() } label: { Label("Title", systemImage: "textformat") }
-                .help("Add a title (G)")
-            Button { editor.applyDefaultTransition() } label: { Label("Transition", systemImage: "rectangle.righthalf.inset.filled.arrow.right") }
-                .help("Add a transition (⌘D)")
-            Button { editor.deleteSelection() } label: { Label("Delete", systemImage: "trash") }
-                .help("Delete the selected clip (⌫)")
-                .disabled(editor.selection == nil)
-            Spacer()
-            HStack(spacing: Tokens.Spacing.sm) {
-                Button { editor.pps = max(editor.pps / 1.4, 4) } label: { Image(systemName: "minus.magnifyingglass") }
-                    .help("Zoom out (−)")
-                Slider(value: Binding(get: { log(editor.pps) }, set: { editor.pps = exp($0) }), in: log(4)...log(600))
-                    .frame(width: 140)
-                Button { editor.pps = min(editor.pps * 1.4, 600) } label: { Image(systemName: "plus.magnifyingglass") }
-                    .help("Zoom in (=)")
-                Button("Fit") { zoomToFit() }
-                    .help("Show the whole timeline (\\)")
-            }
-        }
-        .labelStyle(.titleAndIcon)
-        .ijFont(.sm)
-        .buttonStyle(.borderless)
-        .foregroundStyle(Tokens.Palette.Text.primary)
-        .padding(.horizontal, Tokens.Spacing.md)
-        .padding(.vertical, Tokens.Spacing.sm)
-    }
-
     private var headers: some View {
         VStack(spacing: 0) {
             Color.clear.frame(height: rulerHeight)
@@ -111,6 +78,49 @@ struct TimelinePanel: View {
             }
         }
         .frame(width: headerWidth)
+    }
+}
+
+/// The four moves a short video is made of, and zoom. Everything else has its key and its menu
+/// (Duplicate, Undo, Snap, Loop) or happens by itself (a clip dragged past the last track makes a new one).
+struct TimelineBar: View {
+    @Environment(Editor.self) private var editor
+
+    // Everything but the spacer has a fixed size. Without it the row first offers each part an equal share of the
+    // width, which was too little for the zoom controls, and "Fit" wrapped with room to spare (#67).
+    var body: some View {
+        HStack(spacing: Tokens.Spacing.lg) {
+            Group {
+                Button { editor.splitAtPlayhead() } label: { Label("Split", systemImage: "scissors") }
+                    .help("Split the clip at the playhead (S)")
+                Button { editor.addTitle() } label: { Label("Title", systemImage: "textformat") }
+                    .help("Add a title (G)")
+                Button { editor.applyDefaultTransition() } label: { Label("Transition", systemImage: "rectangle.righthalf.inset.filled.arrow.right") }
+                    .help("Add a transition (⌘D)")
+                Button { editor.deleteSelection() } label: { Label("Delete", systemImage: "trash") }
+                    .help("Delete the selected clip (⌫)")
+                    .disabled(editor.selection == nil)
+            }
+            .fixedSize()
+            Spacer()
+            HStack(spacing: Tokens.Spacing.sm) {
+                Button { editor.pps = max(editor.pps / 1.4, 4) } label: { Image(systemName: "minus.magnifyingglass") }
+                    .help("Zoom out (−)")
+                Slider(value: Binding(get: { log(editor.pps) }, set: { editor.pps = exp($0) }), in: log(4)...log(600))
+                    .frame(width: 140)
+                Button { editor.pps = min(editor.pps * 1.4, 600) } label: { Image(systemName: "plus.magnifyingglass") }
+                    .help("Zoom in (=)")
+                Button("Fit") { editor.zoomToFitRequest += 1 }
+                    .help("Show the whole timeline (\\)")
+            }
+            .fixedSize()
+        }
+        .labelStyle(.titleAndIcon)
+        .ijFont(.sm)
+        .buttonStyle(.borderless)
+        .foregroundStyle(Tokens.Palette.Text.primary)
+        .padding(.horizontal, Tokens.Spacing.md)
+        .padding(.vertical, Tokens.Spacing.sm)
     }
 }
 

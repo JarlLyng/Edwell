@@ -1,16 +1,20 @@
 #!/bin/zsh
 # Pictures of Edwell for the site and the App Store: builds a scratch copy of the app with CaptureHook.swift in it,
 # makes the synthetic media, and shoots a loop and stills of the real window. See docs/screenshots.md.
-#   scripts/capture/capture.sh [out dir]      (default build/capture/out)
+#   scripts/capture/capture.sh [out dir]      (default build/capture)
 # Passed on to the hook when set: EDDIE_W, EDDIE_H, EDDIE_APPEARANCE=light, EDDIE_SKIP_HERO=1.
+# CAPTURE_LANGUAGE=da shoots in Danish.
 # The scratch app isn't sandboxed and has its own bundle id, so it can read the media and never touches the
 # settings of the Edwell you use. The sources in this checkout aren't changed.
 set -euo pipefail
 HERE=${0:A:h}
 ROOT=${HERE:h:h}
-WORK=$ROOT/build/capture
-OUT=${1:-$WORK/out}
-mkdir -p $WORK $OUT
+# Not in the checkout: if that is in Downloads, Documents or on the Desktop, macOS asks whether the scratch app
+# may read there, for every new build, and the app waits until somebody answers.
+WORK=$HOME/Library/Caches/edwell-capture
+OUT=${1:-$ROOT/build/capture}
+rm -rf $WORK/out
+mkdir -p $WORK/out $OUT
 OUT=${OUT:A}
 
 echo "Copying the sources"
@@ -64,8 +68,12 @@ extra=()
 for name in EDDIE_W EDDIE_H EDDIE_APPEARANCE EDDIE_SKIP_HERO; do
     [[ -n "${(P)name:-}" ]] && extra+=(--env "$name=${(P)name}")
 done
+language="-AppleLanguages (en) -AppleLocale en_US"
+[[ ${CAPTURE_LANGUAGE:-en} == da ]] && language="-AppleLanguages (da) -AppleLocale da_DK"
 # -g keeps the focus where it is, -n starts a copy of its own, -W waits until it's done.
 # Both language and locale: with a Danish region the UI would show 1,9 sec in an English window.
-open -g -n -W --env EDDIE_CAPTURE=$OUT --env EDDIE_MEDIA=$WORK/media $extra $WORK/Capture.app \
-    --args -firstRunHintDismissed YES -AppleLanguages '(en)' -AppleLocale en_US
+open -g -n -W --env EDDIE_CAPTURE=$WORK/out --env EDDIE_MEDIA=$WORK/media $extra $WORK/Capture.app \
+    --args -firstRunHintDismissed YES $=language
+cp -R $WORK/out/ $OUT/
 cat $OUT/log.txt
+echo "Pictures in $OUT"

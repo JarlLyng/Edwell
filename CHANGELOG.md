@@ -4,6 +4,9 @@ All notable changes to Edwell are written down here.
 
 ## [Unreleased]
 
+### Fixed
+- "Fit" at the end of the bar above the timeline stays on one line in a narrower window (#67).
+
 ## [1.3] - 2026-11-29
 
 ### Changed

@@ -116,6 +116,9 @@ enum SelfTest {
         try await clipColourTests()
         print("clip colour tests ok")
 
+        try await timelineBarTests()
+        print("timeline bar tests ok")
+
         let photo = dir.appendingPathComponent("photo.jpg")
         try writeImage(to: photo)
         try await previewTests(photo: photo)
@@ -445,6 +448,23 @@ enum SelfTest {
         try check(second?.track == 1 && second?.title?.y == 0.2 && editor.titleToType == second?.id, "anden titel \(second?.title?.y ?? -1)")
         editor.selection = first?.id
         try check(editor.titleToType == nil, "valg af et andet klip")
+    }
+
+    /// The bar above the timeline keeps every word on one line, from the window's smallest width (preview and
+    /// inspector at their narrowest) and up (#67). A word that wraps makes the bar taller.
+    @MainActor
+    private static func timelineBarTests() throws {
+        let editor = Editor(persist: false)
+        func height(_ width: CGFloat) -> CGFloat {
+            NSHostingView(rootView: TimelineBar().environment(editor).frame(width: width)).fittingSize.height
+        }
+        let roomy = height(2400), narrowest: CGFloat = 700
+        let needed = NSHostingView(rootView: TimelineBar().environment(editor)).fittingSize.width
+        print("timeline bar: needs \(needed) points, \(roomy) high")
+        if needed > narrowest { throw err("Tidslinjens bjaelke fylder \(needed) punkter, vinduet kan vaere \(narrowest)") }
+        for width in stride(from: narrowest, through: 1600, by: 50) where abs(height(width) - roomy) > 0.5 {
+            throw err("Tidslinjens bjaelke: \(height(width)) punkter ved bredden \(width), \(roomy) med god plads")
+        }
     }
 
     /// Clips are coloured by kind with the design system's categorical fills (#59): four fills apart from
