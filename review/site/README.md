@@ -37,5 +37,5 @@ From the app as it is on this branch, built by Xcode in Release, in English and 
 - **The social card** (`og.png`, 1200 by 630) is the name, the headline and the hero's poster frame. It is
   also the repo's GitHub social preview, which the owner uploads by hand (Settings, Social preview).
 
-As with the App Store shots, the capture hook (window size, the active-window drawing, the scripted
-edits) and the media generator were scratch tools and are not committed. The UI is this branch's.
+The capture hook, the media generator and the encoder are in `scripts/capture/`, and
+[`docs/screenshots.md`](../../docs/screenshots.md) says how to use them. The UI is this branch's.

@@ -71,7 +71,8 @@ Sentry the message should show no user and no IP address, no `device_app_hash` o
 environment, and the made-up file in it as `<path>`. The app sends `user.id` `anonymous`, but the
 organisation's data scrubbing removes `user.id` and IP addresses before an event is stored, so no user is
 what a good report looks like. The envelope check below is where `anonymous` itself is seen. A copy
-installed through TestFlight reports as `testflight`, even though it is the App Store's binary.
+installed through TestFlight reports as `testflight`, even though it is the App Store's binary; on such a
+copy `mdls -name kMDItemAppStoreReceiptType /Applications/Edwell.app` says `ProductionSandbox`.
 Last run on 1.2 (build 11) on 2026-11-24: passed (#51).
 
 **Before every sentry-cocoa upgrade**, check the envelopes again, because a session's `did` is the shared
@@ -91,9 +92,14 @@ exact in `App/project.yml`, so an upgrade is always a deliberate change.
 
 ## Cutting a release
 
-1. Bump `MARKETING_VERSION` in `App/project.yml` and run `xcodegen generate`.
+1. Set `MARKETING_VERSION` in `App/project.yml` and in both configurations in
+   `App/Edwell.xcodeproj/project.pbxproj`. By hand, because xcodegen renames groups unless it runs from the
+   right folder (`docs/development.md` › Gotchas). In `CHANGELOG.md`, move what's under `[Unreleased]` to the
+   new version, marked "in TestFlight".
 2. Merge to `main`.
-3. Push `main:release`.
+3. Push `main` to `release`: `git push origin main:release`. It must be a fast-forward; the branch refuses
+   anything else. Xcode Cloud sets the build number.
+4. When the version is on sale, give it its date in `CHANGELOG.md` and update the status line in `AGENTS.md`.
 
 ## Archiving by hand
 
