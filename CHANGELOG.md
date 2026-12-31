@@ -4,6 +4,11 @@ All notable changes to Edwell are written down here.
 
 ## [Unreleased]
 
+## [1.4] - in TestFlight
+
+### Changed
+- The app has the design system's icon (#50): the same playhead over a timeline, redrawn, with dark, clear and tinted versions that follow the Mac's icon style.
+
 ### Fixed
 - "Fit" at the end of the bar above the timeline stays on one line in a narrower window (#67).
 

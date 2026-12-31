@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		05045D8E7D92D0B3B2B3CD00 /* CrashReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96ACD551199E05D4148C81D3 /* CrashReporter.swift */; };
+		1A995E08441CB4A6E42BB8B0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0BF92F89808D938D10E482AD /* AppIcon.icon */; };
 		473D852DD330C4C4BFFA32EA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6DEF0B32612A8C3048AE0E2F /* Localizable.xcstrings */; };
 		48A2D36AEBB0D9FC3CCFE000 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102CECAD4FB6C9647D12AA43 /* main.swift */; };
 		7806286151E738DE27C67514 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 71C3631B33797314A6388B7B /* InfoPlist.xcstrings */; };
@@ -31,6 +32,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0BF92F89808D938D10E482AD /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		102CECAD4FB6C9647D12AA43 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		1F04DDD8434A0DB4FBD6B2DD /* Edwell.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Edwell.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2CFE524E49CF2FCA171E72C6 /* Edwell.storekit */ = {isa = PBXFileReference; path = Edwell.storekit; sourceTree = "<group>"; };
@@ -109,6 +111,7 @@
 		D7645D62D05E5324BCE2FAAB /* Edwell */ = {
 			isa = PBXGroup;
 			children = (
+				0BF92F89808D938D10E482AD /* AppIcon.icon */,
 				795A1ECDF7A40C0C7B83EB97 /* Assets.xcassets */,
 				96ACD551199E05D4148C81D3 /* CrashReporter.swift */,
 				B4C0757438101EB616E1696F /* Edwell.entitlements */,
@@ -226,6 +229,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A995E08441CB4A6E42BB8B0 /* AppIcon.icon in Resources */,
 				9A1F42D710BA4C512A5F9CDA /* Assets.xcassets in Resources */,
 				F9CD18BF17BBEA472B8684F8 /* Fonts in Resources */,
 				7806286151E738DE27C67514 /* InfoPlist.xcstrings in Resources */,
@@ -362,7 +366,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamjarl.edwell;
 				PRODUCT_NAME = Edwell;
 				SDKROOT = macosx;
@@ -471,7 +475,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.iamjarl.edwell;
 				PRODUCT_NAME = Edwell;
 				SDKROOT = macosx;

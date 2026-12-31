@@ -1,4 +1,4 @@
-<img src="App/Edwell/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="" width="80" height="80">
+<img src="docs/images/icon.png" alt="" width="80" height="80">
 
 # Edwell
 
