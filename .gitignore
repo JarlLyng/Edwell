@@ -30,3 +30,6 @@ CLAUDE.local.md
 .mcp.json
 GEMINI.md
 .github/copilot-instructions.md
+
+# Text for the private hub waits here until the hub has fetched it. Never commit.
+to-hub/

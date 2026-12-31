@@ -4,6 +4,11 @@ Quick-start context for developers and AI assistants. The details, with every go
 [`docs/development.md`](docs/development.md); Premiere Rush, and how Edwell matches it, in
 [`docs/rush-reference.md`](docs/rush-reference.md).
 
+**Working for the owner?** Read `OWNER_RULES.md` in the private [iamjarl-strategy](https://github.com/JarlLyng/iamjarl-strategy) hub first (on the
+owner's Mac: `../iamjarl-strategy/`). It says how: answer in Danish, one recommendation, who merges, what
+to tell the hub. **Can't open it?** Then you're contributing from outside: `CONTRIBUTING.md` has all you
+need, and the hub's files named below aren't for you.
+
 ## What is Edwell?
 
 A small macOS video editor that replaces Adobe Premiere Rush (support ended 2026-09-30): cut clips
@@ -26,20 +31,29 @@ English with Danish; code, comments and commit messages are in English.
 
 - Commit, push and open pull requests **only in this repo**. Never edit, commit to, push to or
   open a pull request in another IAMJARL repo, and that includes `iamjarl-design`.
-- To ask another repo for something, **open an issue there**. Public repos get findings, never
-  measured numbers. If it is strategic, or not safe in public, it goes to the hub instead.
-- The one place outside this repo you write is this app's own folder in the private hub
-  (`Eddie/`). Shared hub files (`PORTFOLIO.md`, the standards, `tools/`) are changed from inside
-  the hub; if one needs changing, open an issue there.
+- A change elsewhere is **an issue there**. Public repos get findings, never plans or measured numbers.
+- Text that isn't public (research, drafts, readouts) is **handed in to the hub**: an issue there, with
+  the file in `to-hub/` here (`git check-ignore to-hub/x` must print the path before you save there).
+  How: the hub's `CONVENTIONS.md`, "Handing in".
 - If a task seems to need a change in another repo, stop, open the issue, and carry on with what
   this repo can do.
+
+## Questions
+
+Ask the hub (rules, stores, domains, plans) or another app's repo (its code) in an issue there, label
+`question`: what you're doing, what you've read, and what you'll do if nobody answers. Carry on with
+that if it's easy to undo. Answer the open `question` issues in this repo when you start work.
 
 ## The owner's word
 
 Merge your own pull request yourself when the owner asked for the work in this chat and every check
 is green, then say that it's merged (rule 6 of the owner's rules, `OWNER_RULES.md` in the hub). A
-pull request that only touches `.md` files, `docs/` or `website/` gets no CI run, and merging one
-that touches `website/` publishes the site.
+pull request that only touches `.md` files or `docs/` gets no checks. One that only touches `website/`
+gets the site's own check, not the self test. A merge that touches `website/` publishes
+edwell.iamjarl.com. See the deploy go green and read the live page.
+
+**When you finish:** the branch is deleted, the issue closed by the pull request, `CHANGELOG.md` and this
+file match what shipped, and the hub knows when a build is ready or a version is sent, live or rejected.
 
 These still need the owner's yes in this chat, for that action, each time:
 
@@ -83,14 +97,15 @@ vouching for it (DKCERT, 2026-08-24).
 Audience, positioning, pricing reasoning, SEO/ASO playbooks, analytics readouts and competitor
 analysis are **not** in this public repo. They live in the private
 [iamjarl-strategy](https://github.com/JarlLyng/iamjarl-strategy) hub, folder `Eddie/`. Before any
-such work, read that repo's `CONVENTIONS.md` and write results there. `BOOTSTRAP_PROMPT.md` there
+such work, read that repo's `CONVENTIONS.md` and hand the result in. `BOOTSTRAP_PROMPT.md` there
 has the full brief. Read these hub files before the task they govern:
 
 - **`VOICE.md`** before *any* public copy (store text, site, release notes, posts, replies): no
   em-dashes, no bullet lists in copy, minimal emojis, pay-once framing, never "free" for a paid app.
 - **`BRAND_LEGAL.md`** before naming the maker, copyright or a third-party product. Adobe and
   Premiere Rush are named in plain text only, never with a logo.
-- **`DESIGN.md`** before App Store screenshots or any visual that carries the brand.
+- **`DESIGN.md`** before App Store screenshots or any visual that carries the brand
+  (`docs/screenshots.md` here says how the app's pictures are made).
 - **`ASO_GUIDANCE.md`** before App Store metadata; **`SEO_GUIDANCE.md`** before site SEO.
 - **Public text carries findings, never measured numbers, and no em-dashes.** This repo is public,
   so that covers the README, `docs/`, issues, pull request titles and bodies, commit messages, site
